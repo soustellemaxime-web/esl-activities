@@ -1,6 +1,7 @@
 import { renderCountries } from "./topics/countries.js";
 import { renderWeather } from "./topics/weather.js";
 import { renderServices } from "./topics/services.js";
+import { renderAvatar } from "./topics/avatar.js";
 
 const gameArea = document.getElementById("gameArea");
 
@@ -34,6 +35,11 @@ function render() {
   if (currentTopic === "services") {
     document.getElementById("controls").style.display = "none";
     renderServices(gameArea);
+  }
+
+  if (currentTopic === "avatar") {
+    document.getElementById("controls").style.display = "none";
+    renderAvatar(gameArea);
   }
 }
 
