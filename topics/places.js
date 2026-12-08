@@ -1,13 +1,13 @@
 const places = [
-  { name: "Train station", emoji: "🚉", mission: "I want to catch a train!", action: "Catch a train" },
-  { name: "Hospital", emoji: "🏥", mission: "I am feeling sick.", action: "Get help when you are sick" },
-  { name: "Supermarket", emoji: "🛒", mission: "I want to buy some milk.", action: "Buy some milk" },
-  { name: "Restaurant", emoji: "🍽️", mission: "I want to eat some lunch.", action: "Eat some lunch" },
-  { name: "School", emoji: "🏫", mission: "I want to see my teacher.", action: "See your teacher" },
-  { name: "Amusement park", emoji: "🎢", mission: "I want to have some fun!", action: "Have some fun" },
-  { name: "Skatepark", emoji: "🛹", mission: "I want to go for a bike ride.", action: "Go for a bike ride" },
-  { name: "Swimming pool", emoji: "🏊", mission: "I want to swim.", action: "Swim" },
-  { name: "Cinema", emoji: "🎬", mission: "I want to watch a movie.", action: "Watch a movie" }
+  { name: "Train station", image: "assets/places/train-station.webp", emoji: "🚉", mission: "I want to catch a train!", action: "Catch a train" },
+  { name: "Hospital", image: "assets/places/hospital.webp", emoji: "🏥", mission: "I am feeling sick.", action: "Get help when you are sick" },
+  { name: "Supermarket", image: "assets/places/supermarket.webp", emoji: "🛒", mission: "I want to buy some milk.", action: "Buy some milk" },
+  { name: "Restaurant", image: "assets/places/restaurant.webp", emoji: "🍽️", mission: "I want to eat some lunch.", action: "Eat some lunch" },
+  { name: "School", image: "assets/places/school.webp", emoji: "🏫", mission: "I want to see my teacher.", action: "See your teacher" },
+  { name: "Amusement park", image: "assets/places/amusement-park.webp", emoji: "🎢", mission: "I want to have some fun!", action: "Have some fun" },
+  { name: "Skatepark", image: "assets/places/skatepark.webp", emoji: "🛹", mission: "I want to go for a bike ride.", action: "Go for a bike ride" },
+  { name: "Swimming pool", image: "assets/places/swimming-pool.svg", emoji: "🏊", mission: "I want to swim.", action: "Swim" },
+  { name: "Cinema", image: "assets/places/cinema.svg", emoji: "🎬", mission: "I want to watch a movie.", action: "Watch a movie" }
 ];
 
 const shuffle = items => [...items].sort(() => Math.random() - 0.5);
@@ -39,7 +39,7 @@ export function renderPlaces(gameArea) {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "city-place";
-      card.innerHTML = '<span class="city-building" aria-hidden="true">' + place.emoji + '</span><span class="city-place-name">' + place.name + '</span>';
+      card.innerHTML = '<img class="city-building-image" src="' + place.image + '" alt="" loading="lazy"><span class="city-place-name">' + place.name + '</span>';
       card.addEventListener("click", () => {
         map.querySelectorAll(".city-place").forEach(item => item.classList.toggle("selected", item === card));
         content.querySelector(".city-discovery").innerHTML = '<strong>' + place.emoji + ' ' + place.name + '</strong><span>You can: <b>' + place.action.toLowerCase() + '.</b></span><span class="city-example">“' + place.mission + '”</span>';
@@ -77,7 +77,7 @@ export function renderPlaces(gameArea) {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "city-place";
-      card.innerHTML = '<span class="city-building" aria-hidden="true">' + option.emoji + '</span><span class="city-place-name">' + option.name + '</span>';
+      card.innerHTML = '<img class="city-building-image" src="' + option.image + '" alt="" loading="lazy"><span class="city-place-name">' + option.name + '</span>';
       card.addEventListener("click", () => {
         if (answered) return;
         answered = true;
