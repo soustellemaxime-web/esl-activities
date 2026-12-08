@@ -1,1 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"><defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#ffb1a6"/><stop offset="1" stop-color="#ed6370"/></linearGradient></defs><rect width="900" height="600" rx="38" fill="#dff5ff"/><circle cx="130" cy="95" r="55" fill="#fff"/><circle cx="185" cy="90" r="68" fill="#fff"/><path d="M0 480 Q200 420 450 480 T900 470 V600 H0" fill="#8ed66c"/><rect x="130" y="180" width="640" height="310" rx="28" fill="url(#wall)" stroke="#b83e58" stroke-width="14"/><path d="M100 210 L800 210 L750 130 L150 130Z" fill="#7548a8" stroke="#51317d" stroke-width="12"/><rect x="205" y="260" width="490" height="205" rx="18" fill="#263e69" stroke="#fff0c8" stroke-width="14"/><rect x="260" y="300" width="380" height="165" rx="10" fill="#132b50"/><path d="M260 300 L450 390 L640 300" fill="#ffcf55" opacity=".9"/><path d="M260 465 L450 390 L640 465" fill="#e85e73"/><rect x="300" y="90" width="300" height="85" rx="25" fill="#ffca4d" stroke="#fff" stroke-width="10"/><text x="450" y="148" text-anchor="middle" font-family="Arial" font-size="52" font-weight="bold" fill="#59336f">CINEMA</text><g fill="#ffefad"><circle cx="180" cy="230" r="9"/><circle cx="720" cy="230" r="9"/><circle cx="180" cy="455" r="9"/><circle cx="720" cy="455" r="9"/></g><path d="M370 230 V260 M530 230 V260" stroke="#fff" stroke-width="12"/><path d="M405 205 L450 165 L495 205Z" fill="#ffda61" stroke="#b83e58" stroke-width="8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Colourful cartoon cinema building">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9e9ff"/><stop offset="1" stop-color="#f4fbff"/></linearGradient>
+ <linearGradient id="purple" x2="0" y2="1"><stop stop-color="#a66af2"/><stop offset="1" stop-color="#6537bb"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff6c72"/><stop offset="1" stop-color="#d92e50"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff27a"/><stop offset="1" stop-color="#ffb928"/></linearGradient>
+</defs>
+<rect width="900" height="600" rx="36" fill="url(#sky)"/>
+<circle cx="120" cy="95" r="38" fill="#fff"/><circle cx="160" cy="83" r="48" fill="#fff"/><circle cx="204" cy="101" r="34" fill="#fff"/>
+<path d="M0 505 Q180 470 360 500 T900 490 V600 H0Z" fill="#83d46b"/>
+<ellipse cx="450" cy="510" rx="340" ry="32" fill="#5bbd58" opacity=".35"/>
+<!-- building -->
+<path d="M105 260 Q105 210 155 210 H745 Q795 210 795 260 V500 H105Z" fill="#ffb4bc" stroke="#8d367c" stroke-width="15"/>
+<path d="M120 270 H780 V500 H120Z" fill="#f57b91"/>
+<path d="M140 285 H760 V500 H140Z" fill="#ffcf9b"/>
+<!-- roof and marquee -->
+<path d="M85 255 L150 155 H750 L815 255Z" fill="url(#purple)" stroke="#50318e" stroke-width="16" stroke-linejoin="round"/>
+<path d="M160 205 Q450 115 740 205" fill="none" stroke="#d8b5ff" stroke-width="13"/>
+<rect x="235" y="172" width="430" height="102" rx="30" fill="url(#gold)" stroke="#fff" stroke-width="13"/>
+<rect x="253" y="190" width="394" height="66" rx="20" fill="#ffdf54" stroke="#c77b20" stroke-width="5"/>
+<text x="450" y="239" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" font-weight="900" letter-spacing="4" fill="#713c91">CINEMA</text>
+<g fill="#fff8b4"><circle cx="275" cy="222" r="6"/><circle cx="625" cy="222" r="6"/><circle cx="450" cy="184" r="6"/></g>
+<!-- entrance -->
+<rect x="330" y="315" width="240" height="185" rx="18" fill="#4b347e" stroke="#fff0cf" stroke-width="13"/>
+<rect x="355" y="340" width="190" height="160" rx="12" fill="#192f5e"/>
+<path d="M450 340 V500" stroke="#fff0cf" stroke-width="9"/>
+<rect x="380" y="366" width="48" height="94" rx="8" fill="#75d9f1" stroke="#fff" stroke-width="7"/>
+<rect x="472" y="366" width="48" height="94" rx="8" fill="#75d9f1" stroke="#fff" stroke-width="7"/>
+<circle cx="438" cy="432" r="6" fill="#ffd65b"/><circle cx="462" cy="432" r="6" fill="#ffd65b"/>
+<!-- movie posters -->
+<rect x="170" y="322" width="105" height="135" rx="12" fill="#fff5d7" stroke="#8d367c" stroke-width="8"/>
+<rect x="625" y="322" width="105" height="135" rx="12" fill="#fff5d7" stroke="#8d367c" stroke-width="8"/>
+<rect x="182" y="334" width="81" height="110" rx="7" fill="#61c9ee"/>
+<rect x="637" y="334" width="81" height="110" rx="7" fill="#a9e07d"/>
+<path d="M194 420 L222 365 L250 420Z" fill="#ffce49"/><circle cx="222" cy="365" r="14" fill="#fff3a0"/>
+<path d="M648 415 Q675 350 707 415Z" fill="#ff8c72"/><circle cx="678" cy="365" r="17" fill="#fff0a0"/>
+<!-- film reel badge -->
+<circle cx="450" cy="110" r="57" fill="#fff" stroke="#56318c" stroke-width="11"/>
+<circle cx="450" cy="110" r="38" fill="#292b52"/>
+<g fill="#fff"><circle cx="450" cy="84" r="10"/><circle cx="475" cy="110" r="10"/><circle cx="450" cy="136" r="10"/><circle cx="425" cy="110" r="10"/></g>
+<!-- popcorn and stars -->
+<path d="M65 450 L85 450 L100 510 H60Z" fill="#e9475b" stroke="#a72d50" stroke-width="5"/>
+<path d="M60 450 Q47 425 70 420 Q75 392 98 414 Q120 400 120 430 Q140 445 115 455Z" fill="#fff5d8" stroke="#e6a63e" stroke-width="5"/>
+<path d="M800 450 L820 450 L840 510 H790Z" fill="#e9475b" stroke="#a72d50" stroke-width="5"/>
+<path d="M785 450 Q770 425 795 420 Q800 392 823 414 Q845 400 845 430 Q865 445 840 455Z" fill="#fff5d8" stroke="#e6a63e" stroke-width="5"/>
+<g fill="#ffdc51" stroke="#e99a24" stroke-width="4"><path d="M80 165 L91 192 L120 194 L98 212 L105 240 L80 225 L55 240 L62 212 L40 194 L69 192Z"/><path d="M820 175 L831 199 L858 201 L838 219 L844 245 L820 231 L796 245 L802 219 L782 201 L809 199Z"/></g>
+</svg>
