@@ -2,6 +2,7 @@ import { renderCountries } from "./topics/countries.js";
 import { renderWeather } from "./topics/weather.js";
 import { renderServices } from "./topics/services.js";
 import { renderAvatar } from "./topics/avatar.js";
+import { renderPlaces } from "./topics/places.js";
 
 const gameArea = document.getElementById("gameArea");
 
@@ -44,7 +45,7 @@ function render() {
 
   if (currentTopic === "places") {
     document.getElementById("controls").style.display = "none";
-    gameArea.innerHTML = '<h2 class="coming-soon">Places in the city</h2>';
+    renderPlaces(gameArea);
   }
 }
 
