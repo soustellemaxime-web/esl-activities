@@ -65,7 +65,12 @@ export function renderPlaces(gameArea) {
   }
 
   function startGame() {
+    // Single player gets all 9 places. Team mode gets 10 turns so each team answers 5.
+    // One randomly selected place is repeated to make the teams' turns equal.
     questions = shuffle(places);
+    if (mode === "teams") {
+      questions.push(places[Math.floor(Math.random() * places.length)]);
+    }
     questionIndex = 0;
     scores = [0, 0];
     renderQuestion();
@@ -76,7 +81,7 @@ export function renderPlaces(gameArea) {
     const place = questions[questionIndex];
     const team = mode === "teams" ? questionIndex % 2 : 0;
     const options = shuffle([place, ...shuffle(places.filter(item => item !== place)).slice(0, 3)]);
-    content.innerHTML = '<div class="city-game-top"><div class="city-progress"><span>QUESTION</span><b>' + (questionIndex + 1) + ' / 9</b></div><div class="city-scoreboard"><div class="city-score"><small>' + (mode === "teams" ? "TEAM A" : "YOUR SCORE") + '</small><b data-score="0">' + scores[0] + '</b></div>' + (mode === "teams" ? '<div class="city-score city-team-b"><small>TEAM B</small><b data-score="1">' + scores[1] + '</b></div>' : '') + '</div></div><div class="city-quiz-layout"><section class="city-quiz-panel"><div class="city-turn">' + (mode === "teams" ? 'Team ' + (team === 0 ? 'A' : 'B') + ' — your turn!' : 'Your mission!') + '</div><div class="city-character-row"><div class="city-character" aria-hidden="true">🧒</div><div class="city-speech"><span>YOUR MISSION</span><strong>' + place.mission + '</strong></div></div><div class="city-choice-title">Where should I go?</div><div class="city-answer-grid"></div><div class="city-feedback" aria-live="polite">Choose a place on the map!</div><div class="city-game-actions"><button type="button" class="city-primary city-next" id="cityNext" disabled>' + (questionIndex === 8 ? 'See my score 🏆' : 'Next mission ➜') + '</button><button type="button" class="city-secondary" id="cityBack">Exit game</button></div></section></div>';
+    content.innerHTML = '<div class="city-game-top"><div class="city-progress"><span>QUESTION</span><b>' + (questionIndex + 1) + ' / ' + questions.length + '</b></div><div class="city-scoreboard"><div class="city-score"><small>' + (mode === "teams" ? "TEAM A" : "YOUR SCORE") + '</small><b data-score="0">' + scores[0] + '</b></div>' + (mode === "teams" ? '<div class="city-score city-team-b"><small>TEAM B</small><b data-score="1">' + scores[1] + '</b></div>' : '') + '</div></div><div class="city-quiz-layout"><section class="city-quiz-panel"><div class="city-turn">' + (mode === "teams" ? 'Team ' + (team === 0 ? 'A' : 'B') + ' — your turn!' : 'Your mission!') + '</div><div class="city-character-row"><div class="city-character" aria-hidden="true">🧒</div><div class="city-speech"><span>YOUR MISSION</span><strong>' + place.mission + '</strong></div></div><div class="city-choice-title">Where should I go?</div><div class="city-answer-grid"></div><div class="city-feedback" aria-live="polite">Choose a place on the map!</div><div class="city-game-actions"><button type="button" class="city-primary city-next" id="cityNext" disabled>' + (questionIndex === questions.length - 1 ? 'See the final score 🏆' : 'Next mission ➜') + '</button><button type="button" class="city-secondary" id="cityBack">Exit game</button></div></section></div>';
     const answers = content.querySelector(".city-answer-grid");
     options.forEach(option => {
       const card = makePlaceCard(option, "city-answer");
@@ -106,7 +111,8 @@ export function renderPlaces(gameArea) {
 
   function renderResults() {
     const winner = scores[0] === scores[1] ? "It's a tie!" : scores[0] > scores[1] ? "Team A wins! 🏆" : "Team B wins! 🏆";
-    content.innerHTML = '<div class="city-results"><div class="city-trophy">🏆</div><h2>Adventure complete!</h2><p>' + (mode === "teams" ? winner : 'Fantastic work, City Explorer!') + '</p><div class="city-final-scores"><div><small>' + (mode === "teams" ? 'TEAM A' : 'YOUR SCORE') + '</small><b>' + scores[0] + ' / 9</b></div>' + (mode === "teams" ? '<div><small>TEAM B</small><b>' + scores[1] + ' / 9</b></div>' : '') + '</div><p>🌟 You are a city expert!</p><button type="button" class="city-primary" id="cityAgain">Play again 🔄</button><button type="button" class="city-secondary" id="cityMenu">Explore the city</button></div>';
+    const maxScore = mode === "teams" ? 5 : 9;
+    content.innerHTML = '<div class="city-results"><div class="city-trophy">🏆</div><h2>Adventure complete!</h2><p>' + (mode === "teams" ? winner : 'Fantastic work, City Explorer!') + '</p><div class="city-final-scores"><div><small>' + (mode === "teams" ? 'TEAM A' : 'YOUR SCORE') + '</small><b>' + scores[0] + ' / ' + maxScore + '</b></div>' + (mode === "teams" ? '<div><small>TEAM B</small><b>' + scores[1] + ' / ' + maxScore + '</b></div>' : '') + '</div><p>🌟 You are a city expert!</p><button type="button" class="city-primary" id="cityAgain">Play again 🔄</button><button type="button" class="city-secondary" id="cityMenu">Explore the city</button></div>';
     content.querySelector("#cityAgain").addEventListener("click", startGame);
     content.querySelector("#cityMenu").addEventListener("click", () => {
       root.querySelectorAll(".city-tab").forEach(tab => tab.classList.toggle("active", tab.dataset.screen === "learn"));
