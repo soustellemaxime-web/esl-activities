@@ -76,7 +76,7 @@ export function renderPlaces(gameArea) {
     const place = questions[questionIndex];
     const team = mode === "teams" ? questionIndex % 2 : 0;
     const options = shuffle([place, ...shuffle(places.filter(item => item !== place)).slice(0, 3)]);
-    content.innerHTML = '<div class="city-game-top"><div class="city-progress"><span>QUESTION</span><b>' + (questionIndex + 1) + ' / 9</b></div><div class="city-scoreboard"><div class="city-score"><small>' + (mode === "teams" ? "TEAM A" : "YOUR SCORE") + '</small><b data-score="0">' + scores[0] + '</b></div>' + (mode === "teams" ? '<div class="city-score city-team-b"><small>TEAM B</small><b data-score="1">' + scores[1] + '</b></div>' : '') + '</div></div><div class="city-quiz-layout"><section class="city-quiz-panel"><div class="city-turn">' + (mode === "teams" ? 'Team ' + (team === 0 ? 'A' : 'B') + ' — your turn!' : 'Your mission!') + '</div><div class="city-character-row"><div class="city-character" aria-hidden="true">🧒</div><div class="city-speech"><span>YOUR MISSION</span><strong>' + place.mission + '</strong></div></div><div class="city-choice-title">Where should I go?</div><div class="city-answer-grid"></div><div class="city-feedback" aria-live="polite">Choose a place on the map!</div><div class="city-game-actions"><button type="button" class="city-primary city-next" id="cityNext" disabled>' + (questionIndex === 8 ? 'See my score 🏆' : 'Next mission ➜') + '</button><button type="button" class="city-secondary" id="cityBack">Exit game</button></div></section><aside class="city-map-panel"><div class="city-map-heading"><span>🗺️</span><b>THE CITY</b></div><div class="city-mini-map"></div></aside></div>';
+    content.innerHTML = '<div class="city-game-top"><div class="city-progress"><span>QUESTION</span><b>' + (questionIndex + 1) + ' / 9</b></div><div class="city-scoreboard"><div class="city-score"><small>' + (mode === "teams" ? "TEAM A" : "YOUR SCORE") + '</small><b data-score="0">' + scores[0] + '</b></div>' + (mode === "teams" ? '<div class="city-score city-team-b"><small>TEAM B</small><b data-score="1">' + scores[1] + '</b></div>' : '') + '</div></div><div class="city-quiz-layout"><section class="city-quiz-panel"><div class="city-turn">' + (mode === "teams" ? 'Team ' + (team === 0 ? 'A' : 'B') + ' — your turn!' : 'Your mission!') + '</div><div class="city-character-row"><div class="city-character" aria-hidden="true">🧒</div><div class="city-speech"><span>YOUR MISSION</span><strong>' + place.mission + '</strong></div></div><div class="city-choice-title">Where should I go?</div><div class="city-answer-grid"></div><div class="city-feedback" aria-live="polite">Choose a place on the map!</div><div class="city-game-actions"><button type="button" class="city-primary city-next" id="cityNext" disabled>' + (questionIndex === 8 ? 'See my score 🏆' : 'Next mission ➜') + '</button><button type="button" class="city-secondary" id="cityBack">Exit game</button></div></section></div>';
     const answers = content.querySelector(".city-answer-grid");
     options.forEach(option => {
       const card = makePlaceCard(option, "city-answer");
@@ -90,22 +90,12 @@ export function renderPlaces(gameArea) {
           item.disabled = true;
           if (item.querySelector(".city-place-name").textContent === place.name) item.classList.add("correct");
         });
-        const mapPlace = [...content.querySelectorAll(".city-mini-map .city-place")].find(item => item.dataset.place === place.name);
-        if (mapPlace) mapPlace.classList.add("map-highlight");
         content.querySelector(".city-feedback").innerHTML = correct ? '<span class="feedback-icon">✓</span><span><b>Correct!</b> That’s the ' + place.name + '!</span>' : '<span class="feedback-icon">★</span><span><b>Good try!</b> The answer is ' + place.name + '.</span>';
         content.querySelector('[data-score="0"]').textContent = scores[0];
         if (mode === "teams") content.querySelector('[data-score="1"]').textContent = scores[1];
         content.querySelector("#cityNext").disabled = false;
       });
       answers.appendChild(card);
-    });
-    const miniMap = content.querySelector(".city-mini-map");
-    places.forEach((item, index) => {
-      const mapCard = document.createElement("div");
-      mapCard.className = "city-map-stop";
-      mapCard.dataset.place = item.name;
-      mapCard.innerHTML = '<img src="' + item.image + '" alt="" loading="lazy"><span>' + item.name + '</span>';
-      miniMap.appendChild(mapCard);
     });
     content.querySelector("#cityNext").addEventListener("click", () => {
       questionIndex += 1;
