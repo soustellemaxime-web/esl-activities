@@ -391,6 +391,7 @@ body {
 .city-place { min-height: 126px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 3px solid #fff; border-radius: 17px; background: #fff; box-shadow: 0 3px 8px rgba(32, 55, 65, .12); cursor: pointer; color: #26364a; transition: transform .15s, border-color .15s; }
 .city-place:hover, .city-place:focus-visible { transform: translateY(-3px); border-color: #83c9c2; outline: none; }
 .city-building { font-size: clamp(35px, 6vw, 52px); line-height: 1.1; }
+.city-building-image { display: block; width: min(100%, 150px); height: 92px; object-fit: contain; margin: 0 auto; }
 .city-place-name { font-weight: 800; font-size: clamp(12px, 2vw, 16px); }
 .city-place.selected { border-color: #287f83; background: #eafffc; }
 .city-discovery { display: flex; flex-direction: column; gap: 7px; margin: 16px auto 0; padding: 16px; max-width: 650px; border-radius: 16px; background: #fff7df; font-size: 17px; }
