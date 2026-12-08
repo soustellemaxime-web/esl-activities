@@ -69,7 +69,7 @@ export function renderPlaces(gameArea) {
   function renderQuestion() {
     answered = false;
     const place = questions[questionIndex];
-    const team = questionIndex % 2;
+    const team = mode === "teams" ? questionIndex % 2 : 0;
     const options = shuffle([place, ...shuffle(places.filter(item => item !== place)).slice(0, 3)]);
     content.innerHTML = '<div class="city-scoreboard"><div class="city-score"><small>QUESTION</small><b>' + (questionIndex + 1) + ' / 9</b></div><div class="city-score"><small>' + (mode === "teams" ? "TEAM A" : "YOUR SCORE") + '</small><b>' + scores[0] + '</b></div>' + (mode === "teams" ? '<div class="city-score"><small>TEAM B</small><b>' + scores[1] + '</b></div>' : '') + '</div><div class="city-turn">' + (mode === "teams" ? 'Team ' + (team === 0 ? 'A' : 'B') + ' — your turn!' : 'Your mission!') + '</div><div class="city-mission"><span>🗺️ MISSION</span><strong>' + place.mission + '</strong><small>Where should I go?</small></div><div class="city-choice-title">Choose the correct place:</div><div class="city-map city-choices"></div><div class="city-feedback" aria-live="polite">Tap a building to answer.</div><button type="button" class="city-primary city-next" id="cityNext" disabled>' + (questionIndex === 8 ? 'See my score 🏆' : 'Next mission ➜') + '</button><button type="button" class="city-secondary" id="cityBack">Back to game menu</button>';
     const map = content.querySelector(".city-choices");
