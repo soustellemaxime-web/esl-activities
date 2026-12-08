@@ -41,6 +41,11 @@ function render() {
     document.getElementById("controls").style.display = "none";
     renderAvatar(gameArea);
   }
+
+  if (currentTopic === "places") {
+    document.getElementById("controls").style.display = "none";
+    gameArea.innerHTML = '<h2 class="coming-soon">Places in the city</h2>';
+  }
 }
 
 render();
